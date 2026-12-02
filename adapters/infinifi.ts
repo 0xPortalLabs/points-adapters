@@ -7,8 +7,6 @@ const API_URL = await maybeWrapCORSProxy(
 );
 
 type InfiniFiData = {
-  v1Points: number;
-  v2Points: number;
   v3Points: number;
   finalizedPoints: number;
   pendingPoints: number;
@@ -84,8 +82,6 @@ export default {
       );
     }
     return {
-      v1Points: nonNegativeNumber(data.v1Points, "V1 points"),
-      v2Points: nonNegativeNumber(data.v2Points, "V2 points"),
       v3Points: nonNegativeNumber(finalizedPoints + pendingPoints, "V3 points"),
       finalizedPoints,
       pendingPoints,
@@ -104,17 +100,12 @@ export default {
       "Last Updated Time": new Date(data.lastUpdateTimestampSec * 1000)
         .toISOString(),
     },
-    "V2 Points": { Total: data.v2Points },
-    "V1 Points": { Total: data.v1Points },
   }),
+  // The V3 endpoint no longer exposes V1 or V2 balances. Keep V3's existing
+  // portfolio label across episodes and omit unavailable history, not zeros.
   total: (data: InfiniFiData) => ({
     "V3 Points": data.v3Points,
-    "V2 Points": data.v2Points,
-    "V1 Points": data.v1Points,
   }),
   rank: (data: InfiniFiData) => data.rank,
-  deprecated: () => ({
-    "V1 Points": 1764547200, // December 1st 2025
-  }),
   supportedAddressTypes: ["evm"],
 } satisfies AdapterExport<InfiniFiData>;

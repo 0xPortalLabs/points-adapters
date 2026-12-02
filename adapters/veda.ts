@@ -1,4 +1,23 @@
 import type { AdapterExport } from "../utils/adapter.ts";
+
+// Checkpoint integration retired on 2026-12-02: Veda's legacy points host no
+// longer resolves. This does not describe Veda's current products or programs.
+// Keep this module network-free and skip it for all address types.
+export default {
+  fetch: () =>
+    Promise.reject(
+      new Error("Veda points lookup unavailable: adapter retired"),
+    ),
+  data: () => ({}),
+  total: () => ({}),
+  supportedAddressTypes: [],
+} satisfies AdapterExport;
+
+/*
+ARCHIVED IMPLEMENTATION — DISABLED, NOT EXECUTABLE
+Verify the program and a public wallet endpoint before restoring access.
+
+import type { AdapterExport } from "../utils/adapter.ts";
 import { maybeWrapCORSProxy } from "../utils/cors.ts";
 
 const API_URL = await maybeWrapCORSProxy(
@@ -17,21 +36,6 @@ const emptyResponse = (): API_RESPONSE => ({
   userTotalVedaPointsSum: 0,
 });
 
-/* {
-  base: { userChainVedaPointsSum: 0, vaults: {} },
-  ethereum: {
-    userChainVedaPointsSum: 9725.839372611186,
-    vaults: {
-      "0x657e8C867D8B37dCC18fA4Caead9C45EB088C642": {
-        name: "eBTC Bitcoin LRT",
-        timestamp: "2025-01-14T01:00:00+00:00",
-        totalPoints: 21.40487540482542,
-      },
-      [...]
-    },
-  },
-  userTotalVedaPointsSum: 9725.839372611186,
-} */
 export default {
   fetch: async (address: string): Promise<API_RESPONSE> => {
     const res = await fetch(API_URL.replace("{address}", address), {
@@ -81,3 +85,4 @@ export default {
   total: (data: API_RESPONSE) => data.userTotalVedaPointsSum,
   supportedAddressTypes: ["evm"],
 } as AdapterExport;
+*/

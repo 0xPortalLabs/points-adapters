@@ -1,3 +1,22 @@
+import type { AdapterExport } from "../utils/adapter.ts";
+
+// Checkpoint integration retired on 2026-12-02: the legacy Blinq rewards
+// host no longer resolves. This is not a verified campaign end date.
+// Keep this module network-free and skip it for all address types.
+export default {
+  fetch: () =>
+    Promise.reject(
+      new Error("Blinq points lookup unavailable: adapter retired"),
+    ),
+  data: () => ({}),
+  total: () => ({}),
+  supportedAddressTypes: [],
+} satisfies AdapterExport;
+
+/*
+ARCHIVED IMPLEMENTATION — DISABLED, NOT EXECUTABLE
+Verify the program and a public wallet endpoint before restoring access.
+
 import { titleCase } from "text-case";
 import type { AdapterExport } from "../utils/adapter.ts";
 import { maybeWrapCORSProxy } from "../utils/cors.ts";
@@ -60,3 +79,4 @@ export default {
   total: getPoints,
   supportedAddressTypes: ["evm"],
 } as AdapterExport;
+*/
